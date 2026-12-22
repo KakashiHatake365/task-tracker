@@ -2,22 +2,16 @@
 
 A learning project built through the Lektik Engineering Fundamentals lessons. It starts with a plain HTML and JavaScript task tracker, then adds APIs, a React frontend, authentication, tests, search, and deployment.
 
-## Repository branches
+## Project layout
 
-The application stages are currently on separate branches. `main` contains the project documents until the stage pull requests are reviewed and merged. Select a stage branch on GitHub to view its code.
-
-| Branch | Stage |
+| Folder | What it holds |
 | --- | --- |
-| `stage1-html` | HTML and JavaScript task tracker |
-| `stage2-flask` | Flask API with PostgreSQL |
-| `stage3-node` | Express API with MongoDB |
-| `stage4-react` | React frontend connected to an API |
-| `stage5-auth` | Registration, login, and private tasks |
-| `stage6-testing` | Flask API tests |
-| `stage7-ai-search` | Task search and additional validation tests |
-| `stage8-deployment` | GitHub Actions and deployment configuration |
+| `stage1-html` | The first version, in plain HTML and JavaScript |
+| `backend-flask` | Main API, with PostgreSQL and its tests |
+| `backend-node` | Alternative API, with MongoDB |
+| `frontend-react` | React frontend |
 
-Later branches build on earlier work. The instructions below describe `stage8-deployment`; these folders are not yet present on `main`.
+Each stage is also kept on its own branch, from `stage1-html` to `stage8-deployment`.
 
 ## Features
 
@@ -43,12 +37,11 @@ Later branches build on earlier work. The instructions below describe `stage8-de
 
 Install Git, Python 3.14, Node.js 26, and PostgreSQL. MongoDB is needed only for the alternative backend.
 
-Clone the repository and select the deployment branch:
+Clone the repository:
 
 ```powershell
 git clone https://github.com/KakashiHatake365/task-tracker.git
 cd task-tracker
-git switch stage8-deployment
 ```
 
 ### Flask and PostgreSQL
@@ -110,7 +103,7 @@ Open the address printed by Vite. Register an account before creating tasks. Log
 
 From `backend-node`, run `npm ci`. Create a local `.env` containing `MONGODB_URI`, `DB_NAME`, `PORT`, and `JWT_SECRET_KEY`, then run `npm start`.
 
-Set React's `VITE_API_URL` to the Node server's address and restart Vite. PostgreSQL and MongoDB use separate accounts and data; register again when switching backends. See `backend-node/README.md` on the stage branch for details.
+Set React's `VITE_API_URL` to the Node server's address and restart Vite. PostgreSQL and MongoDB use separate accounts and data; register again when switching backends. See `backend-node/README.md` for details.
 
 ## Checks
 
@@ -137,7 +130,7 @@ npm run lint
 npm run build
 ```
 
-The deployment branch includes a GitHub Actions workflow for Flask tests, Node tests, and React lint/build checks on pushes and pull requests.
+The repository includes a GitHub Actions workflow for Flask tests, Node tests, and React lint/build checks on pushes and pull requests.
 
 ## Deployment
 
